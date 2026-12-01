@@ -1359,3 +1359,24 @@ details.criteria .keys { margin-top: .2rem; }
 
 /* 25/11/2026 · contrasto etichetta del riquadro «L'idea in una frase» (era 4,3:1 sul fondo --c-soft, ora ≥ 4,5:1; vedi DESIGN.md) */
 .box.idea .box-kind { color: color-mix(in srgb, var(--c) 72%, var(--ink)); }
+
+/* NotebookLM exports live in the lesson; playback starts only from the user's controls. */
+.notebooklm-media-card {
+  margin: 1.25rem 0; padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--rule); border-radius: 4px; background: var(--surface);
+  min-width: 0; overflow-wrap: anywhere;
+}
+.notebooklm-media-card figcaption { margin: 0 0 .85rem; }
+.notebooklm-media-card h3 { margin: .25rem 0 .55rem; font: 500 1.3rem/1.2 var(--display); }
+.notebooklm-media-card figcaption p { margin: .35rem 0 0; color: var(--ink-2); }
+.notebooklm-media-kind { font: 650 .78rem/1.4 var(--sans); color: var(--c); }
+.notebooklm-media-card audio, .notebooklm-media-card video,
+.notebooklm-media-card img { display: block; width: 100%; max-width: 100%; }
+.notebooklm-media-card video { height: auto; max-height: 75vh; background: #000; }
+.notebooklm-media-card img { height: auto; object-fit: contain; }
+.notebooklm-media-origin, .notebooklm-print-link { font-size: .86rem; overflow-wrap: anywhere; }
+@media print {
+  .notebooklm-media-card { break-inside: avoid; background: transparent; }
+  .notebooklm-media-card audio, .notebooklm-media-card video { display: none !important; }
+  .notebooklm-media-card img { max-height: 220mm; object-fit: contain; }
+}
