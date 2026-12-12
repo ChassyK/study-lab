@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federated learning e calcolo quantistico — Big Data &amp; AI — Gideon Study Hub</title>
+<meta name="description" content="Come possono imprese concorrenti allenare un modello insieme mantenendo separati gli archivi? Segui un aggiornamento dal singolo partner alla media federata e…">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/study-lab/assets/style.css?v=20261201media">
+<link rel="icon" href="/study-lab/assets/favicon.svg">
+<script>try{var t=JSON.parse(localStorage.getItem("sl:theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){d.classList.add("js");if(matchMedia("(prefers-reduced-motion: no-preference)").matches)d.classList.add("motion")})(document.documentElement)</script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{fontFamily:"-apple-system, BlinkMacSystemFont, Inter, sans-serif",primaryColor:"#ffffff",primaryBorderColor:"#d2d2d7",lineColor:"#86868b",primaryTextColor:"#1d1d1f",fontSize:"17px"},flowchart:{useMaxWidth:true,htmlLabels:true}});</script></head>
+<body class="p-lesson" data-course="bd">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="topbar"><a class="brand" href="/study-lab/">Gideon Study Hub</a>
+<nav class="topnav gideon-nav" aria-label="Navigazione principale"><details class="nav-group" name="gideon-nav"><summary>Corsi</summary><div class="nav-panel"><a href="/study-lab/geopolitics/" data-c="geo">Geopolitics</a><a href="/study-lab/international-business/" data-c="ib">International Business</a><a href="/study-lab/big-data-ai/" data-c="bd">Big Data &amp; AI</a></div></details><a href="/study-lab/midterms/">Midterm</a><a href="/study-lab/reports/">Report</a><a href="/study-lab/in-class-examinations/">In-class exams</a><details class="nav-group" name="gideon-nav"><summary>Esplora</summary><div class="nav-panel"><a href="/study-lab/case-studies/" data-c="cs">Case studies</a><a href="/study-lab/internships/" data-c="in">Internships</a><a href="/study-lab/about/" data-c="ab">About</a></div></details></nav></header>
+<div class="rail" aria-hidden="true"><div class="rail-fill"></div></div>
+<main id="main" class="lesson">
+<header class="lesson-head">
+  <p class="crumbs"><a href="/study-lab/">Corsi</a> / <a href="/study-lab/big-data-ai/">Big Data &amp; AI</a></p>
+  <div class="date-mark"><span class="day">11</span><span class="month">dicembre<br>2026</span></div>
+  <h1>Federated learning e calcolo quantistico</h1>
+  <p class="title-en" lang="en">Federated Learning and Quantum Computing</p>
+  <p class="meta">Venerdì · Rizzi, Campana · <span class="chip s-parziale">Parziale</span></p>
+  <details class="coverage"><summary>Come è costruita questa lezione</summary><p>Lezione ricostruita dai materiali. PRONOTE indica due fasce di Big Data &amp; AI in Business l’11 dicembre 2026 (12:00–13:30 e 16:30–18:00). L’annuncio Canvas del 1° dicembre indica l’11 come ultima giornata. La pagina Lecture Materials associa alla Week 12 i due PDF Lesson 12 caricati il 10 dicembre. La corrispondenza con l’11 è un’inferenza. Nessuna registrazione PLAUD disponibile. Restano da verificare la distribuzione dei temi tra le due fasce, le eventuali attività svolte e le spiegazioni orali.</p></details>
+</header>
+<section class="brief" aria-labelledby="inbreve"><h2 id="inbreve">In breve</h2>
+<div class="brief-overview">
+<p class="brief-teaser">Come possono imprese concorrenti allenare un modello insieme mantenendo separati gli archivi? Segui un aggiornamento dal singolo partner alla media federata e controlla chi…</p>
+<details class="brief-reading" open><summary>Riepilogo completo</summary><p class="lede">Come possono imprese concorrenti allenare un modello insieme mantenendo separati gli archivi? Segui un aggiornamento dal singolo partner alla media federata e controlla chi beneficia della collaborazione. Poi passa dalla doppia fenditura a un circuito quantistico per capire come si rende probabile una risposta utile e quali prove servono prima di investire.</p></details></div><ul class="keys"><li>Per scegliere il protocollo federato occorre distinguere chi partecipa da quali righe e colonne possiede.</li><li>FedAvg pesa i modelli in base agli esempi dei partecipanti che hanno risposto nel turno.</li><li>Una buona media può nascondere risultati deboli per un partner. Bisogna misurare anche le differenze tra sedi.</li><li>Riservatezza degli aggiornamenti, influenza di un singolo dato e integrità del modello richiedono protezioni diverse.</li><li>Le ampiezze quantistiche possono cancellarsi. La probabilità si calcola dopo aver combinato le ampiezze compatibili.</li><li>Un registro di n qubit ha 2ⁿ ampiezze nella descrizione generale. Una misura restituisce una stringa di n bit.</li><li>Per giudicare un vantaggio quantistico contano il problema, il miglior confronto classico disponibile e il costo degli errori.</li></ul></section>
+<div class="lesson-grid"><nav class="toc" aria-label="Indice della lezione">
+<details class="reading-index" open><summary>Indice della lezione</summary>
+<p class="toc-h">Spiegazione</p><ol><li><a href="#per-imparare-insieme-bisogna-prima-decidere-che-cosa-si-cond">Per imparare insieme bisogna prima decidere che cosa si condivide</a></li><li><a href="#il-peso-di-un-negozio-cambia-quando-un-altro-salta-il-turno">Il peso di un negozio cambia quando un altro salta il turno</a></li><li><a href="#una-media-migliore-puo-lasciare-indietro-chi-ha-meno-dati">Una media migliore può lasciare indietro chi ha meno dati</a></li><li><a href="#anche-un-aggiornamento-puo-rivelare-qualcosa-sui-dati">Anche un aggiornamento può rivelare qualcosa sui dati</a></li><li><a href="#aprire-una-seconda-strada-puo-rendere-meno-probabile-un-arri">Aprire una seconda strada può rendere meno probabile un arrivo</a></li><li><a href="#le-porte-trasformano-una-fase-invisibile-in-una-differenza-m">Le porte trasformano una fase invisibile in una differenza misurabile</a></li><li><a href="#avere-molte-ampiezze-serve-solo-se-riesci-a-estrarre-una-ris">Avere molte ampiezze serve solo se riesci a estrarre una risposta utile</a></li><li><a href="#il-costo-degli-errori-decide-quanto-puo-durare-un-circuito">Il costo degli errori decide quanto può durare un circuito</a></li></ol><p class="toc-h">Mettiti alla prova</p><ul><li><a href="#richiamo">Richiamo</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#trasferimento">Applica</a></li><li><a href="#decidi">Decidi tu</a></li><li><a href="#davedere">Da vedere</a></li><li><a href="#flashcard">Flashcard</a></li><li><a href="#glossario">Glossario</a></li><li><a href="#video">Video</a></li></ul><div class="toc-actions"><a class="btn" href="2026-12-11__lezione.pdf" download>Scarica PDF</a><a class="btn ghost" href="https://notebook.google.com/notebook/075a6b17-6b0d-4565-a05f-d532d2bfa1b0">Apri NotebookLM</a></div>
+</details></nav><article class="prose"><h2 id="per-imparare-insieme-bisogna-prima-decidere-che-cosa-si-cond">Per imparare insieme bisogna prima decidere che cosa si condivide</h2>
+<p>Questa ricostruzione segue i due materiali della Week 12 su Canvas. In assenza di una registrazione, resta da verificare quali attività siano state svolte nelle due fasce dell’11 dicembre.</p>
+<p>Immagina tre negozi di streetwear che vogliono prevedere i resi prima di spedire un ordine. Un negozio vende soprattutto scarpe, uno felpe e uno prodotti in edizione limitata. Ciascuno vede solo una parte del mercato. Insieme potrebbero riconoscere segnali che da soli incontrano di rado. Ma l’elenco degli ordini racconta anche quali prodotti funzionano e quanto comprano i clienti. Consegnarlo a un concorrente ha un costo strategico.</p>
+<p>Il <em>federated learning</em>, o apprendimento federato, propone di allenare un modello comune lasciando gli esempi nei sistemi di chi li possiede. Ogni <em>client</em>, cioè ogni partecipante, riceve una copia del modello, la modifica sui propri esempi e restituisce un aggiornamento. Un coordinatore combina i contributi e distribuisce la nuova versione. Esistono anche architetture in cui i partecipanti si scambiano aggiornamenti direttamente.</p>
+<aside class="box idea">
+<p class="box-title"><span class="box-kind">L'idea in una frase</span></p>
+<p>La scelta di collaborare dipende da due condizioni. Gli altri devono avere qualcosa da insegnarti e tutti devono concordare su cosa state cercando di prevedere.</p>
+</aside>
+<p>Se il primo negozio conta i cambi di taglia come resi e gli altri li escludono, la stessa parola identifica eventi diversi. Prima dell’algoritmo serve un accordo sulla definizione di reso, sulla finestra di osservazione e sulle informazioni disponibili al momento della previsione. Inserire tra i dati usati per prevedere il reso un’informazione raccolta dopo il rimborso renderebbe il test ingannevole.</p>
+<p>Ci sono due domande indipendenti. La prima riguarda <strong>chi partecipa</strong>. Nel <em>cross-device</em> collaborano molti dispositivi come telefoni o sensori. Ciascuno può avere pochi esempi, poca batteria e una connessione intermittente. Nel <em>cross-silo</em> collaborano organizzazioni riconoscibili, spesso con più dati e disponibilità prevedibile. I tre negozi dell’esempio rientrano qui. La seconda domanda riguarda <strong>come sono divisi i dati</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Che cosa coincide?</th>
+<th>Struttura</th>
+<th>Esempio ipotetico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stesse colonne, righe diverse</td>
+<td>Orizzontale</td>
+<td>Due negozi descrivono ordini distinti con gli stessi campi.</td>
+</tr>
+<tr>
+<td>Stesse entità, colonne diverse</td>
+<td>Verticale</td>
+<td>Negozio e corriere conoscono aspetti diversi delle stesse spedizioni.</td>
+</tr>
+<tr>
+<td>Poche entità e poche colonne</td>
+<td>Trasferimento federato</td>
+<td>Mercati differenti raccolgono segnali differenti e cercano una rappresentazione comune.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nel caso verticale occorre capire quali righe corrispondono alla stessa spedizione, eventualmente con un abbinamento riservato. Fare la media di due modelli che attribuiscono significati diversi alla stessa colonna sarebbe un errore. Nel trasferimento federato si cerca invece di riutilizzare una struttura appresa in un contesto anche dove le informazioni coincidono poco.</p>
+<aside class="box caso">
+<p class="box-title"><span class="box-kind">Caso reale</span> · La tastiera di uno smartphone</p>
+<p>Il materiale su Gboard descrive un’applicazione concreta del modello cross-device. L’attività di scrittura disponibile sul telefono serve ad allenare la previsione della parola successiva. Il modello condiviso alimenta i suggerimenti e il progetto adotta anche la privacy differenziale. L’esempio chiarisce perché un segnale utile a molti possa nascere dal comportamento locale. Il materiale non quantifica il miglioramento per ciascuna lingua.</p>
+</aside>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Se i tre negozi usano telefoni per registrare gli ordini, la federazione diventa cross-device?</summary>
+<div class="answer">
+<p>Dipende da chi allena e invia il modello. Se ogni negozio invia una sola copia aggiornata dal proprio sistema, i partecipanti restano le tre organizzazioni.</p>
+</div>
+</details>
+<h2 id="il-peso-di-un-negozio-cambia-quando-un-altro-salta-il-turno">Il peso di un negozio cambia quando un altro salta il turno</h2>
+<p>Un <em>round</em> è un giro di addestramento coordinato. All’inizio tutti i partecipanti selezionati ricevono gli stessi parametri, cioè i numeri che determinano il comportamento del modello. Ogni sede valuta quanto sbaglia sugli esempi locali e modifica i parametri per ridurre l’errore. La direzione in cui l’errore aumenta è descritta dal <em>gradient</em>, il gradiente. Un piccolo passo in direzione opposta cerca di ridurlo.</p>
+<p>Con <strong>FedSGD</strong> i partecipanti calcolano gradienti sulla stessa versione globale. Il coordinatore li aggrega prima di aggiornare il modello. Con <strong>FedAvg</strong>, abbreviazione di <em>federated averaging</em>, ciascuno può fare diversi passi di discesa stocastica del gradiente, o SGD, usando piccoli gruppi di esempi. Alla fine restituisce i parametri ottenuti e il numero di esempi rappresentati. Il coordinatore combina i modelli arrivati in tempo.</p>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Distribuisci lo stesso modello&quot;] --&gt; B[&quot;Ogni sede impara localmente&quot;]
+    B --&gt; C[&quot;Pesa le risposte ricevute&quot;]
+    C --&gt; A
+</pre></figure>
+<p>Lo schema sintetizza un turno di FedAvg descritto nel materiale Canvas 138036. Mostra come si aggiornano i parametri. Per capire chi ne beneficia serve un test separato.</p>
+<aside class="box formula">
+<p class="box-title"><span class="box-kind">Formula</span> · Come si forma un parametro globale</p>
+<p>Indica con nᵢ il numero di esempi della sede i e con wᵢ il valore di uno stesso parametro dopo l’addestramento locale. N è la somma degli esempi delle sedi che rispondono. Il parametro aggiornato è <strong>Σᵢ (nᵢ / N) × wᵢ</strong>. I pesi sono quote senza unità, sommano a uno e lasciano al risultato la stessa unità del parametro originale.</p>
+</aside>
+<aside class="box esempio">
+<p class="box-title"><span class="box-kind">Esempio svolto</span> · Tre negozi, un parametro e una risposta in ritardo</p>
+<p>Esempio ipotetico. A invia 0,20 su 500 ordini, B invia 0,50 su 300 e C invia 0,80 su 200.</p>
+<ol>
+<li>Gli ordini rappresentati sono 1.000. Le quote sono 0,50, 0,30 e 0,20.</li>
+<li>Il nuovo valore è 0,50 × 0,20 + 0,30 × 0,50 + 0,20 × 0,80 = <strong>0,41</strong>.</li>
+<li>Se A manca, restano 500 ordini. B pesa 0,60 e C pesa 0,40. Il risultato sale a <strong>0,62</strong>.</li>
+<li>Nessuna delle due sedi rimaste ha cambiato parametro. È cambiata la composizione del turno. Il numero ottenuto è un parametro interno del modello, quindi non si può interpretare come percentuale di resi.</li>
+</ol>
+</aside>
+<figure class="lab"><p class="box-title"><span class="box-kind">Laboratorio</span> · Quanto pesa la sede A?</p><div class="lab-body"><div class="row"><label for="fed-a">Ordini di A inclusi nel turno</label> <input type="range" id="fed-a" min="0" max="1500" value="500" step="50"> <output id="fed-count" for="fed-a">500</output></div>
+<p class="out" id="fed-result" aria-live="polite">Peso di A 50,0% · Parametro globale 0,410</p>
+<p class="note">Valori illustrativi. A zero, A salta il turno. B e C mantengono 300 e 200 ordini. I tre parametri locali restano fissi. Prevedi in quale direzione si sposterà il risultato aggiungendo ordini di A.</p>
+<script>
+(function(){
+const a=document.getElementById('fed-a');
+function aggiorna(){
+const n=Number(a.value);
+document.getElementById('fed-count').textContent=String(n);
+const peso=(100*n/(n+500)).toFixed(1).replace('.',',');
+const valore=((0.2*n+0.5*300+0.8*200)/(n+500)).toFixed(3).replace('.',',');
+document.getElementById('fed-result').textContent='Peso di A '+peso+'% · Parametro globale '+valore;
+}
+a.addEventListener('input',aggiorna);
+aggiorna();
+})();
+</script></div></figure>
+
+<p>Fare più lavoro locale può ridurre il numero di sincronizzazioni. Il materiale riporta, per i test originari di FedAvg, riduzioni di un fattore tra 10 e 100 nel numero di turni di comunicazione. Per interpretare quel dato bisogna fissare la qualità da raggiungere. Anche con meno turni, un dispositivo lento può impiegare più tempo o consumare più energia.</p>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Se la rete penalizza sempre lo stesso negozio, quale effetto può avere una scadenza stretta?</summary>
+<div class="answer">
+<p>Il negozio partecipa meno spesso. Anche applicando correttamente la media a ogni turno, il modello incorpora meno informazioni sul suo mercato. Conviene misurare la frequenza di partecipazione per sede.</p>
+</div>
+</details>
+<figure class="yt" data-id="X8YYWunttOY" data-start="0"><button type="button" class="yt-play" aria-label="Guarda il video: What is Federated Learning? (Google Cloud Tech, 6 min)"><img loading="lazy" src="https://i.ytimg.com/vi/X8YYWunttOY/hqdefault.jpg" alt=""><span class="yt-icon" aria-hidden="true"></span></button><figcaption>What is Federated Learning? (Google Cloud Tech, 6 min) · <a href="https://www.youtube.com/watch?v=X8YYWunttOY">apri su YouTube</a></figcaption></figure>
+
+<h2 id="una-media-migliore-puo-lasciare-indietro-chi-ha-meno-dati">Una media migliore può lasciare indietro chi ha meno dati</h2>
+<p>Supponi che tre sedi raggiungano accuratezze del 94%, 91% e 70%. Dando a ogni sede lo stesso peso ottieni <strong>85%</strong>. Tra la prima e la terza ci sono <strong>24 punti percentuali</strong>. Entrambe le informazioni sono vere. La media descrive il risultato della sede media, la distanza segnala un problema che potrebbe far uscire un partner dal progetto.</p>
+<p>Qui stai valutando il risultato. Prima pesavi parametri durante l’addestramento. Le scelte sono distinte. Se vuoi valutare l’ordine medio, pesa le accuratezze per il numero di ordini testati. Se interessa la sede media, assegna a ciascuna lo stesso peso. Se l’accordo richiede che ogni partner tragga beneficio, confronta il modello globale con quello locale <strong>in ciascuna sede</strong>, usando gli stessi esempi tenuti fuori dall’addestramento.</p>
+<p>I dati <em>non-IID</em> possono seguire distribuzioni diverse. Il <em>label skew</em> riguarda la frequenza delle categorie, per esempio una quota di resi molto più alta in una sede. Il <em>feature skew</em> riguarda le caratteristiche osservate, come immagini dello stesso prodotto riprese con fotocamere diverse. Il <em>quantity skew</em> indica quantità di dati molto diverse. Una sede con poche osservazioni può anche produrre stime più instabili.</p>
+<p>Quando ogni negozio compie molti passi sui propri dati, le copie locali possono allontanarsi in direzioni divergenti. È il <em>client drift</em>. FedProx aggiunge un costo agli scostamenti dal modello globale di partenza. SCAFFOLD introduce correzioni per compensare differenze sistematiche tra direzione locale e globale. La personalizzazione conserva invece una parte condivisa e adatta il resto a ogni sede. Questa soluzione ha senso anche per fabbriche che osservano guasti simili con sensori diversi.</p>
+<p>La proposta F³ descritta nei materiali considera anche la dispersione delle prestazioni. La varianza dà molto peso agli scarti grandi perché li eleva al quadrato. Lo scarto medio assoluto misura quanto le sedi si allontanano in media dal risultato comune, ignorando il segno. Inserire una penalità per la disparità nella funzione da minimizzare consente di modulare l’importanza di tale divario. Va osservata anche l’accuratezza media. Rendere tutte le sedi ugualmente deboli ridurrebbe la dispersione senza creare valore.</p>
+<aside class="box esempio">
+<p class="box-title"><span class="box-kind">Esempio svolto</span> · Isolare l’effetto della composizione dei dati</p>
+<p>Esperimento proposto, con dieci partecipanti simulati in Flower. Distribuisci prima esempi di tutte le classi a ogni partecipante. Ripeti assegnando a ciascuno esempi di sole due classi. Mantieni uguali modello di partenza, risorse, criteri di valutazione e dati di test. Disegna l’accuratezza per turno e affiancale i valori per sede. Se il secondo esperimento peggiora, hai un motivo per indagare la distribuzione locale. L’esito resta da misurare.</p>
+</aside>
+<p>Tra gli strumenti presentati, TensorFlow Federated serve a sperimentare algoritmi, NVIDIA FLARE a organizzare prove anche tra enti e FedML a passare dagli esperimenti all’impiego. PySyft si concentra sull’analisi remota con attenzione alla riservatezza. La piattaforma da sola non risolve il problema della rete. Caricare milioni di parametri può richiedere più tempo che scaricarli. Alcuni partecipanti arrivano tardi, altri si disconnettono.</p>
+<p>Per ridurre il traffico puoi rappresentare ogni valore con meno bit, inviare solo le variazioni maggiori oppure allenare piccoli moduli aggiuntivi, come gli adattatori LoRA, lasciando fissa gran parte di un modello già addestrato. Puoi anche invitare più dispositivi del necessario o accettare contributi in momenti diversi. In quest’ultimo caso controlla da quale versione del modello è partito ciascuno.</p>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Due prove finiscono con la stessa accuratezza media. Come scegli?</summary>
+<div class="answer">
+<p>Controlla il risultato della sede peggiore, il miglioramento rispetto ai modelli locali e i costi per arrivarci. Solo dopo puoi dire quale prova soddisfa meglio gli obiettivi concordati.</p>
+</div>
+</details>
+<h2 id="anche-un-aggiornamento-puo-rivelare-qualcosa-sui-dati">Anche un aggiornamento può rivelare qualcosa sui dati</h2>
+<p>Un archivio resta nel negozio, ma l’aggiornamento dipende dagli ordini che contiene. Per decidere se collaborare, chiedi che cosa può osservare il destinatario. In alcune condizioni, dal gradiente si possono dedurre caratteristiche di singoli esempi. Questa possibilità è detta <em>gradient inversion</em>. La <em>membership inference</em> riguarda invece la presenza di un certo esempio nell’addestramento. La <em>property inference</em> riguarda una caratteristica generale dell’archivio del partecipante. Per un concorrente potrebbe essere interessante anche solo sapere quanto è specializzato il tuo assortimento.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quale domanda poni?</th>
+<th>Protezione pertinente</th>
+<th>Limite da verificare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Il coordinatore può leggere ogni contributo?</td>
+<td>L’aggregazione sicura gli permette di ottenere la somma.</td>
+<td>Anche il totale può essere informativo.</td>
+</tr>
+<tr>
+<td>Quanto influisce un singolo contributo?</td>
+<td>La privacy differenziale ne limita l’influenza e introduce rumore calibrato.</td>
+<td>La precisione può diminuire.</td>
+</tr>
+<tr>
+<td>Un contributo anomalo può deformare il risultato?</td>
+<td>L’aggregazione robusta può usare mediane o medie che escludono valori estremi.</td>
+<td>Una sede genuinamente diversa può sembrare anomala.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Per applicare la <em>differential privacy</em> bisogna definire cosa proteggere, per esempio un ordine oppure il contributo di un intero dispositivo. Il <em>clipping</em> limita la grandezza del contributo. Il rumore rende più difficile distinguere il risultato ottenuto includendolo da quello ottenuto escludendolo. A parità di δ, un valore più basso di ε esprime un vincolo più stretto. Per leggere la garanzia serve sapere anche a quale unità si riferisce.</p>
+<p>La computazione protetta può lavorare su valori cifrati con la crittografia omomorfa, distribuire porzioni segrete del calcolo tra più parti oppure isolare l’elaborazione in un ambiente di esecuzione fidato. Cambiano i costi e le componenti di cui occorre fidarsi. Emerge una tensione pratica. Se il coordinatore vede solo la somma, come può esaminare i valori estremi? Prima di adottare due protezioni insieme bisogna dimostrare che il protocollo consenta entrambe le operazioni.</p>
+<aside class="box caso">
+<p class="box-title"><span class="box-kind">Caso reale</span> · EXAM, FeTS e MELLODDY</p>
+<p>Nello studio EXAM del 2021 descritto nel materiale, venti istituzioni hanno contribuito con dati locali a un modello per stimare il fabbisogno futuro di ossigeno in pazienti sintomatici con COVID-19. In FeTS diversi centri hanno collaborato per delimitare il glioblastoma nelle immagini di risonanza magnetica, ampliando gli esempi disponibili per un compito raro. In MELLODDY imprese farmaceutiche hanno costruito modelli predittivi conservando separati gli archivi dei composti. Il vantaggio cercato è la varietà delle informazioni accessibili durante l’addestramento. I tre casi hanno obiettivi diversi e richiedono metriche distinte.</p>
+</aside>
+<p>Per un consorzio assicurativo il materiale propone una prova ancora da svolgere. Fissa lo stesso numero di segnalazioni che ogni partner può esaminare e misura quanti casi rari individua rispetto al suo modello locale. Prima di firmare, chiarisci chi possiede il modello, come si riconosce il contributo di ogni socio e come si verificano le protezioni concordate. Se uno esce, smettere di ricevere i suoi aggiornamenti lascia intatta l’influenza passata. Rimuoverla è il problema del <em>federated unlearning</em>.</p>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Quando può convenire rinunciare alla federazione?</summary>
+<div class="answer">
+<p>Quando un modello locale offre risultati analoghi, oppure quando dati aggregabili con autorizzazione, deidentificati o sintetici soddisfano lo stesso obiettivo a costi inferiori. Ogni opzione va provata sul medesimo compito.</p>
+</div>
+</details>
+<h2 id="aprire-una-seconda-strada-puo-rendere-meno-probabile-un-arri">Aprire una seconda strada può rendere meno probabile un arrivo</h2>
+<p>Il <em>quantum computing</em>, o calcolo quantistico, affronta un problema diverso. Immagina di voler simulare un materiale per una batteria. La descrizione esatta di un sistema quantistico generale cresce molto rapidamente con il numero delle sue componenti. Una soluzione è cercare approssimazioni classiche utili. Un’altra, proposta da Feynman, consiste nell’usare un sistema quantistico controllabile per rappresentare l’altro. Per capire come si controlla, parti dall’esperimento della doppia fenditura.</p>
+<p>Manda un elettrone alla volta verso uno schermo attraverso una barriera con una sola apertura. Ogni arrivo lascia un punto. Ripetendo l’esperimento emerge una distribuzione. Apri la seconda fenditura e chiediti che cosa succederà in un punto preciso dello schermo. Se i due percorsi fossero semplici alternative classiche indipendenti, aggiungere un contributo positivo potrebbe solo aumentare il totale a parità del primo contributo. Invece, con le due aperture si formano fasce chiare e scure. Alcune zone ricevono meno arrivi.</p>
+<p>La chiave è <strong>che cosa sommi prima di calcolare la probabilità</strong>. I percorsi indistinguibili contribuiscono con <em>amplitudes</em>, ampiezze che possono avere anche segno opposto o, più in generale, fasi diverse. La fase indica come le oscillazioni si allineano tra loro. Cresta e cresta si rinforzano, cresta e valle possono cancellarsi. Questo fenomeno è l’<em>interference</em>, l’interferenza. È visibile nella distribuzione di molti arrivi anche quando gli elettroni passano uno alla volta.</p>
+<p>Se un rivelatore rende distinguibile il percorso, il disegno di interferenza può sparire. Conta l’interazione fisica che rende disponibile l’informazione sul percorso. Anche l’ambiente può svolgere questo ruolo senza che qualcuno legga uno strumento.</p>
+<aside class="box esempio">
+<p class="box-title"><span class="box-kind">Esempio svolto</span> · Due contributi allo stesso punto</p>
+<p>Esempio numerico semplificato, con ampiezze reali. Con un contributo di 0,3 ottieni probabilità 0,3² = 0,09. Se allo stesso esito arriva un secondo contributo coerente di −0,3, la somma vale zero e la probabilità diventa zero. Se arriva invece +0,3, ottieni 0,6² = 0,36. Il calcolo riguarda un singolo esito. Su tutti gli esiti le probabilità devono ancora sommare a uno.</p>
+</aside>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Un singolo punto sullo schermo basta a riconoscere una figura di interferenza?</summary>
+<div class="answer">
+<p>No. Il singolo punto è l’esito di una misura. Il disegno emerge confrontando le frequenze di arrivo su molte ripetizioni nelle stesse condizioni.</p>
+</div>
+</details>
+<h2 id="le-porte-trasformano-una-fase-invisibile-in-una-differenza-m">Le porte trasformano una fase invisibile in una differenza misurabile</h2>
+<p>Un bit classico può valere 0 o 1. Per un <em>qubit</em>, l’unità di informazione quantistica, usiamo due stati di base scritti |0⟩ e |1⟩. Uno stato puro può essere una <em>superposition</em>, una sovrapposizione descritta da <strong>α|0⟩ + β|1⟩</strong>. I coefficienti α e β sono ampiezze complesse. Una misura nella base di calcolo produce un solo risultato, 0 oppure 1.</p>
+<aside class="box formula">
+<p class="box-title"><span class="box-kind">Formula</span> · La regola di Born</p>
+<p>La probabilità di 0 è |α|², quella di 1 è |β|². La somma deve valere 1. Con α = 0,8 e β = −0,6, ottieni 0,64 + 0,36 = 1. Su 1.000 preparazioni identiche ti aspetti circa 640 zeri e 360 uno. Queste sono frequenze attese, con possibili oscillazioni nel campione.</p>
+</aside>
+<p>Immagina di cambiare il segno di β. Il quadrato del modulo resta uguale. Per capire se la modifica è avvenuta devi far interferire le due componenti prima della misura. Una <em>gate</em>, o porta quantistica, è un’operazione che trasforma lo stato. La sfera di Bloch permette di rappresentare uno stato puro di un qubit con una freccia. La posizione tra i poli determina le probabilità nella base di calcolo, mentre l’angolo attorno all’asse descrive la fase relativa.</p>
+<p>La porta X scambia |0⟩ e |1⟩. La Hadamard, indicata con H, trasforma |0⟩ in due componenti di uguale ampiezza e uguale segno. Su |1⟩ genera invece due componenti con segno opposto. Z cambia il segno della componente |1⟩. T le applica uno spostamento di fase di 45 gradi. Un circuito ordina queste trasformazioni in modo da rendere più probabili gli esiti cercati.</p>
+<aside class="box esempio">
+<p class="box-title"><span class="box-kind">Esempio svolto</span> · Due circuiti che sembrano uguali a metà strada</p>
+<ol>
+<li>Parti da |0⟩ e applica H. Le ampiezze sono entrambe 1/√2. Se misuri ora, i due esiti sono equiprobabili.</li>
+<li>Nel circuito A applica un’altra H. L’ampiezza di 0 diventa la somma delle due ampiezze divisa per √2, cioè 1. Quella di 1 diventa la loro differenza divisa per √2, cioè 0. Leggi 0 con certezza nel circuito ideale.</li>
+<li>Nel circuito B inserisci Z prima della seconda H. Le due ampiezze hanno ora segni opposti. La loro somma si annulla e la differenza, divisa per √2, vale 1. Il circuito ideale restituisce 1.</li>
+<li>La misura intermedia avrebbe dato le stesse frequenze nei due casi. L’ultima H mostra che i due stati erano distinguibili.</li>
+</ol>
+</aside>
+<p>Con due qubit compare una possibilità ulteriore. Parti da |00⟩, applica H al primo e poi una porta CNOT. Questa inverte il secondo qubit quando il primo è 1. Ottieni lo stato di Bell <strong>(|00⟩ + |11⟩) / √2</strong>. In condizioni ideali, misurando nella base di calcolo, circa metà delle esecuzioni dà 00 e metà 11.</p>
+<p>L’<em>entanglement</em> significa qui che lo stato puro della coppia non si può scrivere come prodotto di due stati individuali. Prova a descriverli con ampiezze (a, b) e (c, d). Per avere sia 00 sia 11 devi avere ac e bd diversi da zero. Allora anche ad e bc sono diversi da zero, mentre nello stato di Bell le ampiezze di 01 e 10 sono nulle. La descrizione separata fallisce.</p>
+<aside class="box attenzione">
+<p class="box-title"><span class="box-kind">Attenzione</span> · Che cosa dimostra la coincidenza</p>
+<p>Una coppia di bit classici preparati uguali potrebbe produrre gli stessi conteggi in questa singola base. Per distinguere le correlazioni quantistiche servono confronti tra basi di misura diverse, come nei test di Bell. Inoltre il risultato individuale resta casuale. I due partecipanti non possono scegliere il bit ottenuto per inviarsi messaggi istantanei.</p>
+</aside>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Perché bisogna preparare di nuovo lo stato per stimare le probabilità iniziali?</summary>
+<div class="answer">
+<p>Una misura ideale nella base di calcolo lascia il qubit nello stato osservato. Rileggerlo subito nella stessa base ripete quell’esito. Ogni nuova prova, detta shot, richiede la preparazione del circuito iniziale.</p>
+</div>
+</details>
+<figure class="yt" data-id="lt4OsgmUTGI" data-start="0"><button type="button" class="yt-play" aria-label="Guarda il video: What is Quantum Computing? (IBM Technology, 7 min)"><img loading="lazy" src="https://i.ytimg.com/vi/lt4OsgmUTGI/hqdefault.jpg" alt=""><span class="yt-icon" aria-hidden="true"></span></button><figcaption>What is Quantum Computing? (IBM Technology, 7 min) · <a href="https://www.youtube.com/watch?v=lt4OsgmUTGI">apri su YouTube</a></figcaption></figure>
+
+<h2 id="avere-molte-ampiezze-serve-solo-se-riesci-a-estrarre-una-ris">Avere molte ampiezze serve solo se riesci a estrarre una risposta utile</h2>
+<p>Per descrivere esplicitamente uno stato puro generale di n qubit occorrono <strong>2ⁿ ampiezze</strong>. Con 10 qubit sono 1.024. Se il simulatore classico impiega 16 byte per ampiezza, la memoria richiesta dal solo vettore è 16.384 byte. Con 30 qubit supera i 17 miliardi di byte. Ogni qubit aggiunto raddoppia il numero di componenti. Per stati con struttura particolare, per esempio qubit indipendenti, esistono rappresentazioni molto più compatte.</p>
+<p>Il registro quantistico evolve in questo spazio, ma alla fine una misura nella base di calcolo di 30 qubit restituisce una stringa di 30 bit. Il lavoro dell’algoritmo consiste nel far confluire la probabilità verso qualcosa che risponde alla domanda.</p>
+<p>Considera la ricerca di Grover. Hai N candidati senza un ordinamento utile e un controllo che riconosce l’unica soluzione. Prepari una sovrapposizione uniforme. Un’operazione detta <em>oracle</em>, oracolo, cambia il segno dell’ampiezza della soluzione riconosciuta. Una seconda operazione riflette le ampiezze rispetto alla loro media. Insieme, questi due passaggi aumentano la probabilità di trovare il candidato giusto.</p>
+<aside class="box esempio">
+<p class="box-title"><span class="box-kind">Esempio svolto</span> · Grover con quattro candidati</p>
+<p>All’inizio ciascuna ampiezza vale 0,5 e ogni candidato ha probabilità 25%. Se la soluzione è il secondo, dopo la marcatura ottieni (0,5, −0,5, 0,5, 0,5). La media è 0,25. Per riflettere ciascun valore x rispetto alla media calcola 2 × 0,25 − x. Ottieni (0, 1, 0, 0). In questo piccolo caso ideale basta un turno per leggere la soluzione con certezza.</p>
+</aside>
+<p>Con una sola soluzione e molti candidati, il numero indicativo di iterazioni è <strong>(π/4) × √N</strong>. Un milione di candidati richiede circa 785 iterazioni ideali. Il guadagno sul numero di interrogazioni è quadratico. Ripetere oltre il punto ottimale può far scendere la probabilità di successo. Inoltre il tempo dipende da quanto costa realizzare l’oracolo. Se il problema commerciale ammette un indice o un criterio che elimina quasi tutti i candidati, confrontare Grover con una scansione completa può gonfiare il vantaggio.</p>
+<p>Shor sfrutta invece una periodicità matematica. La trasformata quantistica di Fourier fa emergere informazioni sul periodo che aiutano a scomporre un numero in fattori. La simulazione di molecole e materiali sfrutta direttamente la struttura quantistica del sistema. HHL, proposto per alcuni sistemi di equazioni lineari, richiede condizioni specifiche e produce uno stato quantistico. Leggere tutte le componenti di una soluzione molto grande può assorbire il risparmio cercato.</p>
+<aside class="box collegamento">
+<p class="box-title"><span class="box-kind">Collegamento</span> · La scelta della rappresentazione</p>
+<p>Nel lavoro sui grafi del 10 dicembre, descrivere prodotti e acquirenti come nodi collegati rendeva accessibili relazioni difficili da cogliere in una riga isolata. Anche qui la domanda decisiva è quale struttura del problema si possa sfruttare. La presenza di molti dati da sola non indica quale algoritmo convenga.</p>
+</aside>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Una demo usa meno interrogazioni. Che cosa manca per approvare l’investimento?</summary>
+<div class="answer">
+<p>Serve il costo completo per ottenere un risultato valido alla qualità richiesta. Includi preparazione dei dati, operazioni, ripetizioni e lettura. Usa come confronto il miglior metodo classico applicabile allo stesso problema.</p>
+</div>
+</details>
+<h2 id="il-costo-degli-errori-decide-quanto-puo-durare-un-circuito">Il costo degli errori decide quanto può durare un circuito</h2>
+<p>Il calore, le vibrazioni e i campi esterni possono rendere distinguibili alternative che devono interferire. Questa perdita di coerenza, detta <em>decoherence</em>, richiama il rivelatore della doppia fenditura. Si aggiungono errori nella preparazione, nelle porte e nella lettura. La sigla NISQ indica processori quantistici di scala intermedia ancora soggetti a rumore.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Che cosa offre</th>
+<th>Che cosa rende difficile crescere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Circuiti superconduttori</td>
+<td>Porte rapide e lavorazione su chip</td>
+<td>Temperature molto basse e coerenza limitata</td>
+</tr>
+<tr>
+<td>Ioni intrappolati</td>
+<td>Operazioni precise e collegamenti flessibili</td>
+<td>Tempi delle porte e crescita del sistema</td>
+</tr>
+<tr>
+<td>Atomi neutri</td>
+<td>Insiemi di atomi riconfigurabili</td>
+<td>Perdita di atomi e durata dei cicli</td>
+</tr>
+<tr>
+<td>Fotonica</td>
+<td>Collegamenti ottici tra sistemi</td>
+<td>Perdita di fotoni e porte tra due qubit</td>
+</tr>
+<tr>
+<td>Approccio topologico</td>
+<td>Possibile protezione a livello fisico</td>
+<td>Evidenza sperimentale ancora discussa nei materiali</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box formula">
+<p class="box-title"><span class="box-kind">Formula</span> · Perché il 99,9% per operazione può essere insufficiente</p>
+<p>Supponi per semplicità che ogni operazione riesca in modo indipendente con probabilità 0,999. Dopo 1.000 operazioni, la probabilità che riescano tutte è 0,999¹⁰⁰⁰ ≈ 0,368. Dopo 10.000 scende a circa 0,000045. È un esempio sul rischio cumulato. L’errore di una porta e la correttezza finale di una risposta sono grandezze diverse.</p>
+</aside>
+<p>La correzione quantistica degli errori incontra due vincoli. Uno stato arbitrario sconosciuto non si può copiare perfettamente, principio detto <em>no-cloning</em>. E misurare direttamente il contenuto può distruggere la sovrapposizione utile. Si distribuisce quindi l’informazione di un qubit logico su molti qubit fisici e si misurano relazioni tra loro, come le parità. È la differenza tra chiedere se due valori coincidono e chiedere quali sono.</p>
+<p>I risultati dei controlli formano la <strong>sindrome</strong>. Un decodificatore la interpreta per individuare una correzione plausibile. Se il rumore fisico resta sotto la soglia prevista dal codice e dal modello di errore, aumentare la protezione può ridurre molto l’errore logico. Il prezzo è un maggior numero di qubit e operazioni. Anche alcune porte, come T, richiedono risorse aggiuntive dette <em>magic states</em>, stati appositamente preparati. Le soglie e i costi dipendono dall’architettura.</p>
+<p>Per un’impresa che studia catalizzatori, batterie o materiali, la domanda è quale proprietà fisica sia oggi difficile calcolare con precisione sufficiente. Per una proposta di ottimizzazione o apprendimento automatico serve una prova sul problema concreto. Un risultato ottenuto su un esercizio costruito per una macchina dice poco sul risparmio in un processo aziendale. Il processore quantistico può svolgere una parte specializzata del lavoro accanto al calcolatore classico.</p>
+<p>La crittografia introduce una questione di tempo. Nei materiali, Shor riguarda la fattorizzazione e i logaritmi discreti, su cui si basano sistemi a chiave pubblica come RSA e quelli a curve ellittiche. Grover riduce quadraticamente il costo teorico di una ricerca esaustiva, una situazione diversa per le chiavi simmetriche. L’ipotesi <em>harvest now, decrypt later</em> descrive dati cifrati conservati oggi che potrebbero diventare leggibili in futuro. Per valutare l’esposizione conta quindi quanto a lungo i dati devono restare riservati.</p>
+<p>Il materiale distingue gli standard post-quantistici citati per lo scambio di chiavi, ML-KEM, da quelli per le firme digitali, ML-DSA e SLH-DSA. Il primo compito riguarda la creazione di un segreto condiviso, il secondo la verifica di autenticità e integrità. Le date previste dai produttori per le macchine future restano obiettivi industriali. Non permettono di assegnare una scadenza certa alla sicurezza di un archivio.</p>
+<details class="box domanda">
+<summary><span class="box-kind">Prova tu</span> Una macchina raddoppia i qubit fisici. Che cosa ti farebbe cambiare giudizio sul suo valore per l’impresa?</summary>
+<div class="answer">
+<p>Una prova che, con il nuovo sistema, il circuito necessario arriva in fondo con errore accettabile e produce una risposta utile a un costo competitivo. Come per i negozi federati, serve scegliere prima l’esito che conta e poi verificare chi ottiene il beneficio.</p>
+</div>
+</details></article></div>
+<section class="study" id="richiamo"><h2>Richiamo a libro chiuso</h2>
+<p class="hint">Chiudi la pagina e rispondi a voce o per iscritto. Poi riapri e confronta.</p><ol class="recall"><li>Disegna un turno di FedAvg e spiega che cosa cambia se manca il partner più grande.</li><li>Perché una federazione può alzare l’accuratezza media e perdere un partner? Proponi un confronto equo.</li><li>Parti dalle due fenditure e spiega perché un cambiamento di fase può essere invisibile fino alla porta successiva.</li><li>Come distingueresti il risparmio teorico di interrogazioni da un vantaggio economico reale?</li></ol></section>
+<section class="study" id="quiz" data-key="big-data-ai-2026-12-11"><h2>Quiz</h2>
+<p class="hint">Conta il primo tentativo. Dopo ogni risposta leggi il perché.</p>
+<ol class="quiz"><li class="q" data-answer="2"><p class="q-text">Due marketplace conservano gli stessi campi per ordini differenti. Quale configurazione descrive il progetto comune?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Cross-device con divisione verticale</button></li><li><button type="button" class="opt" data-i="1">Cross-silo con partizione verticale</button></li><li><button type="button" class="opt" data-i="2">Cross-silo con divisione orizzontale</button></li><li><button type="button" class="opt" data-i="3">Trasferimento con poche colonne comuni</button></li></ol><div class="why" hidden><p>Le organizzazioni sono due e condividono lo schema. Cross-device indicherebbe dispositivi, la verticale presuppone entità in comune e il trasferimento servirebbe se anche le colonne coincidessero poco.</p></div></li><li class="q" data-answer="0"><p class="q-text">Tre partner hanno rispettivamente 600, 300 e 100 esempi. Il primo salta il turno. Quanto pesa il secondo in FedAvg?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">75% sui dati ricevuti</button></li><li><button type="button" class="opt" data-i="1">50% sui due partner attivi</button></li><li><button type="button" class="opt" data-i="2">30% sul totale degli iscritti</button></li><li><button type="button" class="opt" data-i="3">25% sui dati del turno</button></li></ol><div class="why" hidden><p>Il secondo ha 300 dei 400 esempi rappresentati nel turno. Il 30% include l’assente, il 50% dà pari peso ai partner e il 25% spetta a chi ha contribuito con 100 esempi.</p></div></li><li class="q" data-answer="0"><p class="q-text">Dopo aver triplicato i passi locali, le sedi specializzate ottengono risultati peggiori. Quale prova isola meglio il ruolo del client drift?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Variare i passi a dati e test fissi</button></li><li><button type="button" class="opt" data-i="1">Aumentare insieme sedi e passi locali</button></li><li><button type="button" class="opt" data-i="2">Ridurre i bit e cambiare il campione</button></li><li><button type="button" class="opt" data-i="3">Cambiare le etichette nel solo test</button></li></ol><div class="why" hidden><p>Variare una sola leva rende leggibile l’effetto dei passi locali. Aggiungere sedi modifica anche i dati, cambiare le etichette altera il metro di giudizio e comprimere altri aggiornamenti introduce due variabili ulteriori.</p></div></li><li class="q" data-answer="3"><p class="q-text">Il coordinatore deve ricevere la somma dei contributi senza leggere il contributo di ciascuna azienda. Quale misura risponde direttamente al requisito?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Personalizzare il modello per sede</button></li><li><button type="button" class="opt" data-i="1">Limitare la durata di ogni turno</button></li><li><button type="button" class="opt" data-i="2">Scartare i valori più estremi</button></li><li><button type="button" class="opt" data-i="3">Usare l’aggregazione sicura</button></li></ol><div class="why" hidden><p>Il protocollo rende visibile il totale sotto le ipotesi concordate. Personalizzare serve ad adattare il modello, scartare estremi limita la loro influenza e una scadenza interviene sulla velocità.</p></div></li><li class="q" data-answer="2"><p class="q-text">Un qubit ha ampiezze reali 0,8 per 0 e −0,6 per 1. Quale frequenza di 1 ti aspetti su molte preparazioni identiche?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Circa il 50% delle misure</button></li><li><button type="button" class="opt" data-i="1">Circa il 64% delle misure</button></li><li><button type="button" class="opt" data-i="2">Circa il 36% delle misure</button></li><li><button type="button" class="opt" data-i="3">Circa il 60% delle misure</button></li></ol><div class="why" hidden><p>Il quadrato di −0,6 è 0,36. Il 60% usa il modulo senza elevarlo al quadrato, il 64% è la probabilità di 0 e il 50% richiederebbe ampiezze di uguale modulo.</p></div></li><li class="q" data-answer="3"><p class="q-text">Due circuiti danno entrambi metà zeri e metà uno. Uno cambia il segno relativo delle ampiezze. Quale prova può far emergere la differenza?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Leggere il valore medio dei bit</button></li><li><button type="button" class="opt" data-i="1">Ripetere la misura nella stessa base</button></li><li><button type="button" class="opt" data-i="2">Confrontare il totale degli esiti</button></li><li><button type="button" class="opt" data-i="3">Aggiungere H prima della misura</button></li></ol><div class="why" hidden><p>H fa interferire le ampiezze e può trasformare la fase relativa in probabilità diverse. Ripetizioni nella stessa base e media dei bit conservano le stesse statistiche, il totale indica solo quante prove hai eseguito.</p></div></li><li class="q" data-answer="0"><p class="q-text">Una ricerca ideale con una soluzione passa da 10.000 a 1.000.000 di candidati. Come cambia circa il numero di iterazioni di Grover?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Cresce di circa 10 volte</button></li><li><button type="button" class="opt" data-i="1">Cresce di circa 2 volte</button></li><li><button type="button" class="opt" data-i="2">Cresce di circa 100 volte</button></li><li><button type="button" class="opt" data-i="3">Cresce di circa 1.000 volte</button></li></ol><div class="why" hidden><p>Il problema cresce di un fattore 100 e la sua radice cresce di 10. Cento descrive una crescita lineare, due sottostima l’effetto e mille presuppone una crescita più che lineare.</p></div></li><li class="q" data-answer="2"><p class="q-text">Un fornitore dichiara di avere raddoppiato il numero di qubit fisici. Quale dato aiuta di più a valutare un lungo calcolo corretto dagli errori?</p>
+<ol class="opts" type="A"><li><button type="button" class="opt" data-i="0">Capacità teorica dello spazio degli stati</button></li><li><button type="button" class="opt" data-i="1">Velocità della singola porta più rapida</button></li><li><button type="button" class="opt" data-i="2">Errore logico alla profondità richiesta</button></li><li><button type="button" class="opt" data-i="3">Numero di circuiti dimostrativi caricati</button></li></ol><div class="why" hidden><p>Conta se l’informazione codificata regge per l’intero calcolo. Le demo misurano attività, la porta più rapida descrive una sola operazione e la dimensione dello spazio ignora il rumore.</p></div></li></ol><p class="score" aria-live="polite"></p>
+<button type="button" class="btn ghost reset">Ricomincia</button>
+<div class="print-only solutions"><h3>Soluzioni del quiz</h3><ol><li><strong>C</strong> — Le organizzazioni sono due e condividono lo schema. Cross-device indicherebbe dispositivi, la verticale presuppone entità in comune e il trasferimento servirebbe se anche le colonne coincidessero poco.</li><li><strong>A</strong> — Il secondo ha 300 dei 400 esempi rappresentati nel turno. Il 30% include l’assente, il 50% dà pari peso ai partner e il 25% spetta a chi ha contribuito con 100 esempi.</li><li><strong>A</strong> — Variare una sola leva rende leggibile l’effetto dei passi locali. Aggiungere sedi modifica anche i dati, cambiare le etichette altera il metro di giudizio e comprimere altri aggiornamenti introduce due variabili ulteriori.</li><li><strong>D</strong> — Il protocollo rende visibile il totale sotto le ipotesi concordate. Personalizzare serve ad adattare il modello, scartare estremi limita la loro influenza e una scadenza interviene sulla velocità.</li><li><strong>C</strong> — Il quadrato di −0,6 è 0,36. Il 60% usa il modulo senza elevarlo al quadrato, il 64% è la probabilità di 0 e il 50% richiederebbe ampiezze di uguale modulo.</li><li><strong>D</strong> — H fa interferire le ampiezze e può trasformare la fase relativa in probabilità diverse. Ripetizioni nella stessa base e media dei bit conservano le stesse statistiche, il totale indica solo quante prove hai eseguito.</li><li><strong>A</strong> — Il problema cresce di un fattore 100 e la sua radice cresce di 10. Cento descrive una crescita lineare, due sottostima l’effetto e mille presuppone una crescita più che lineare.</li><li><strong>C</strong> — Conta se l’informazione codificata regge per l’intero calcolo. Le demo misurano attività, la porta più rapida descrive una sola operazione e la dimensione dello spazio ignora il rumore.</li></ol></div></section>
+<section class="study" id="trasferimento"><h2>Applica a un caso nuovo</h2>
+<div class="prose"><p>Caso ipotetico. Tre servizi di streaming vogliono prevedere gli abbandoni. Due definiscono abbandono la disdetta, il terzo conta anche un mese senza visioni. Un fornitore promette di accelerare il progetto con un processore quantistico. Quale prova finanzieresti per prima?</p></div>
+<details class="box solution"><summary>Mostra una soluzione ragionata</summary><div class="prose"><p>Prima scegli un evento osservabile comune, per esempio la disdetta entro una finestra concordata. Verifica che le variabili siano comparabili e che i dati restino presso i partner. Confronta per ciascun servizio il modello locale con FedAvg sugli stessi esempi tenuti da parte, a parità di contatti disponibili per trattenere gli utenti. Controlla chi perde e quale informazione rivelano gli aggiornamenti. Per il processore chiedi quale operazione concreta accelererebbe e quanto durerebbe il processo completo, inclusi ingresso dei dati e lettura dei risultati. Nessun circuito risolve l’ambiguità iniziale sull’abbandono.</p></div></details></section>
+<section class="study" id="decidi"><h2>Decidi tu</h2>
+<p class="hint">Mettiti nei panni di chi decide. Scegli, leggi la conseguenza, poi prova anche le altre strade.</p><div class="scenario"><h3>Vale la pena restare nella federazione?</h3>
+<p class="situation">Caso ipotetico. Sei responsabile della sede più piccola. La media delle sedi sale, ma nel tuo negozio il modello locale prevedeva meglio i resi.</p><p class="role">Che cosa chiedi prima di estendere il progetto?</p><ol class="choices" type="A"><li><button type="button" class="choice" data-good="0">Adottare subito il modello con la media più alta</button><div class="outcome" hidden><p><strong>Rischiosa.</strong> La media non ti dice quanto costa alla tua sede perdere precisione.</p></div></li><li><button type="button" class="choice" data-good="1">Provare un adattamento locale sullo stesso test</button><div class="outcome" hidden><p><strong>Scelta solida.</strong> Puoi verificare quanto vale la base comune rispetto al modello che usavi, tenendo fisso il criterio di confronto e separando i dati di test dall’addestramento.</p></div></li><li><button type="button" class="choice" data-good="0">Assegnare lo stesso peso alle sedi e chiudere il test</button><div class="outcome" hidden><p><strong>Rischiosa.</strong> Pesi uguali cambiano l’obiettivo, ma il recupero della sede debole resta da misurare.</p></div></li></ol>
+<p class="lesson-link" hidden>Un accordo sostenibile chiarisce in anticipo quali risultati devono migliorare e per chi.</p></div><div class="scenario"><h3>Meno iterazioni, meno tempo?</h3>
+<p class="situation">Caso ipotetico. Una piattaforma propone Grover per cercare un piano logistico ammissibile. La demo esclude il tempo per verificare i vincoli di ogni piano.</p><p class="role">Quale confronto chiedi?</p><ol class="choices" type="A"><li><button type="button" class="choice" data-good="0">Dividere il tempo attuale per la radice dei candidati</button><div class="outcome" hidden><p><strong>Rischiosa.</strong> Stai assumendo che un turno quantistico costi quanto una verifica classica.</p></div></li><li><button type="button" class="choice" data-good="0">Contare i qubit fisici della macchina</button><div class="outcome" hidden><p><strong>Rischiosa.</strong> Il conteggio non indica quanto costa codificare i vincoli né quanto spesso il circuito restituisce un piano valido.</p></div></li><li><button type="button" class="choice" data-good="1">Misurare il tempo per un piano valido sui medesimi dati</button><div class="outcome" hidden><p><strong>Scelta solida.</strong> Includendo preparazione, verifica, ripetizioni e miglior metodo classico applicabile, il test riflette la decisione operativa.</p></div></li></ol>
+<p class="lesson-link" hidden>Una riduzione delle interrogazioni ha valore quando riduce anche il costo di ottenere una soluzione utilizzabile.</p></div></section>
+<section class="study" id="davedere"><h2>Da vedere</h2><p class="hint">Per la sera o il weekend: storie vere o ben documentate che rendono concreti i temi della lezione.</p><ul class="watch"><li class="watch-item"><span class="wk">Documentario · 2017</span>
+<strong><a href="https://en.wikipedia.org/wiki/AlphaGo_(film)">AlphaGo</a></strong>
+<p>Confronta l’addestramento di un sistema per il gioco con una federazione di aziende. Chi possiede gli esempi e chi sceglie la metrica di successo?</p><p class="where">Dove: Canale ufficiale Google DeepMind</p></li><li class="watch-item"><span class="wk">Documentario · 2019</span>
+<strong><a href="https://it.wikipedia.org/wiki/The_Great_Hack_-_Privacy_violata">The Great Hack – Privacy violata</a></strong>
+<p>Confronta il flusso di dati personali nel documentario con una federazione. Quali rischi rimangono quando i dati grezzi restano presso i partecipanti?</p><p class="where">Dove: Netflix, disponibilità da verificare</p></li></ul></section>
+<section class="study" id="flashcard"><h2>Flashcard</h2>
+<p class="hint">Tocca una carta per girarla. Le frecce ← → scorrono il mazzo.</p>
+<div class="deck"><ol class="cards"><li class="card" tabindex="0"><div class="front">Qual è la differenza tra cross-device e cross-silo?</div><div class="back">Nel primo cooperano dispositivi, nel secondo organizzazioni con archivi propri.</div></li><li class="card" tabindex="0"><div class="front">Che cosa cambia in una partizione verticale?</div><div class="back">Le variabili possedute dai partner per entità in comune.</div></li><li class="card" tabindex="0"><div class="front">Qual è il denominatore dei pesi di FedAvg?</div><div class="back">La somma degli esempi dei partecipanti inclusi nel turno.</div></li><li class="card" tabindex="0"><div class="front">Quale costo può ridurre un maggior numero di passi locali?</div><div class="back">Il numero di sincronizzazioni necessarie a raggiungere un obiettivo, se la divergenza resta contenuta.</div></li><li class="card" tabindex="0"><div class="front">Che cosa limita FedProx?</div><div class="back">Gli scostamenti eccessivi della copia locale dal modello di partenza.</div></li><li class="card" tabindex="0"><div class="front">Che cosa vede il coordinatore con aggregazione sicura?</div><div class="back">L’aggregato dei contributi ammessi dal protocollo.</div></li><li class="card" tabindex="0"><div class="front">Quale domanda riguarda la membership inference?</div><div class="back">Un determinato esempio faceva parte dell’addestramento?</div></li><li class="card" tabindex="0"><div class="front">Perché due ampiezze possono annullarsi?</div><div class="back">Se hanno modulo uguale e fase opposta, la loro somma vale zero.</div></li><li class="card" tabindex="0"><div class="front">Che cosa restituisce una misura di n qubit nella base di calcolo?</div><div class="back">Una sequenza di n bit per esecuzione.</div></li><li class="card" tabindex="0"><div class="front">Che cosa cambia Z su un singolo qubit?</div><div class="back">Il segno dell’ampiezza associata a 1 rispetto a quella di 0.</div></li><li class="card" tabindex="0"><div class="front">Quali esiti produce lo stato di Bell Φ⁺ nella base di calcolo?</div><div class="back">00 e 11, ciascuno con probabilità pari a metà.</div></li><li class="card" tabindex="0"><div class="front">A cosa serve l’oracolo in Grover?</div><div class="back">A marcare la soluzione cambiandone la fase.</div></li><li class="card" tabindex="0"><div class="front">Quale struttura sfrutta Shor per fattorizzare?</div><div class="back">La periodicità di una funzione legata al numero da scomporre.</div></li><li class="card" tabindex="0"><div class="front">Che cos’è la sindrome di errore?</div><div class="back">L’insieme dei risultati dei controlli che aiuta a individuare la correzione senza leggere il valore logico.</div></li></ol>
+<div class="deck-nav"><button type="button" class="btn ghost prev" aria-label="Carta precedente">‹</button><span class="pos"></span><button type="button" class="btn ghost next" aria-label="Carta successiva">›</button></div></div></section>
+<section class="study" id="glossario"><h2>Glossario</h2>
+<label class="search"><span>Cerca un termine</span><input type="search" class="gl-filter" placeholder="es. soft power"></label>
+<dl class="glossary"><div class="term"><dt>Federated learning <span class=it>· apprendimento federato</span></dt><dd>Più partecipanti allenano un modello condiviso conservando in locale gli esempi di addestramento.</dd></div><div class="term"><dt>Client <span class=it>· partecipante</span></dt><dd>Unità che esegue l’addestramento locale, per esempio un telefono o un’intera azienda.</dd></div><div class="term"><dt>FedAvg <span class=it>· media federata</span></dt><dd>Combina le copie locali del modello assegnando a ciascuna un peso proporzionale agli esempi usati nel turno.</dd></div><div class="term"><dt>Non-IID <span class=it>· dati non indipendenti o non identicamente distribuiti</span></dt><dd>I dati possono seguire distribuzioni diverse. Un negozio può vendere quasi solo scarpe, un altro soprattutto felpe.</dd></div><div class="term"><dt>Client drift <span class=it>· divergenza locale</span></dt><dd>Le copie locali si allontanano in direzioni diverse durante l’addestramento sui dati dei singoli partner.</dd></div><div class="term"><dt>Secure aggregation <span class=it>· aggregazione sicura</span></dt><dd>Un protocollo che permette al coordinatore di ottenere il totale proteggendo i singoli contributi sotto determinate ipotesi.</dd></div><div class="term"><dt>Differential privacy <span class=it>· privacy differenziale</span></dt><dd>Garanzia quantitativa che limita quanto può cambiare la distribuzione dei risultati per effetto di un singolo contributo.</dd></div><div class="term"><dt>Qubit <span class=it>· bit quantistico</span></dt><dd>Unità quantistica che, se misurata nella base di calcolo, restituisce 0 oppure 1.</dd></div><div class="term"><dt>Amplitude <span class=it>· ampiezza</span></dt><dd>Coefficiente anche complesso. Il quadrato del suo modulo dà la probabilità dell’esito associato.</dd></div><div class="term"><dt>Superposition <span class=it>· sovrapposizione</span></dt><dd>Stato che combina stati di base con ampiezze dotate di fase, per esempio due percorsi coerenti.</dd></div><div class="term"><dt>Interference <span class=it>· interferenza</span></dt><dd>Combinazione di ampiezze che può rendere un risultato più probabile o anche eliminarlo.</dd></div><div class="term"><dt>Entanglement <span class=it>· intreccio quantistico</span></dt><dd>Per uno stato puro, impossibilità di descrivere lo stato congiunto come prodotto di stati individuali.</dd></div><div class="term"><dt>Decoherence <span class=it>· decoerenza</span></dt><dd>L’interazione con l’ambiente riduce la capacità delle alternative quantistiche di interferire.</dd></div><div class="term"><dt>Logical qubit <span class=it>· qubit logico</span></dt><dd>Unità di informazione codificata su più qubit fisici per poter rilevare e correggere errori.</dd></div></dl><p class="empty" hidden>Nessun termine corrisponde. Prova con una parola più corta.</p></section>
+<section class="study" id="video"><h2>Video consigliati</h2><ul class="videos"><li class="video"><figure class="yt" data-id="X8YYWunttOY" data-start="0"><button type="button" class="yt-play" aria-label="Guarda il video: What is Federated Learning?"><img loading="lazy" src="https://i.ytimg.com/vi/X8YYWunttOY/mqdefault.jpg" alt=""><span class="yt-icon" aria-hidden="true"></span></button></figure>
+<div><strong>What is Federated Learning?</strong><p class="vmeta">Google Cloud Tech · 6 min · EN</p><p>Segui un turno di addestramento e distingui ciò che resta sul dispositivo da ciò che riceve il coordinatore.</p><p class="vmeta"><a href="https://www.youtube.com/watch?v=X8YYWunttOY">apri su YouTube</a></p></div></li><li class="video"><figure class="yt" data-id="lt4OsgmUTGI" data-start="0"><button type="button" class="yt-play" aria-label="Guarda il video: What is Quantum Computing?"><img loading="lazy" src="https://i.ytimg.com/vi/lt4OsgmUTGI/mqdefault.jpg" alt=""><span class="yt-icon" aria-hidden="true"></span></button></figure>
+<div><strong>What is Quantum Computing?</strong><p class="vmeta">IBM Technology · 7 min · EN</p><p>Collega la rappresentazione del qubit a ciò che puoi leggere dopo la misura.</p><p class="vmeta"><a href="https://www.youtube.com/watch?v=lt4OsgmUTGI">apri su YouTube</a></p></div></li><li class="video"><figure class="yt" data-id="A9izmvFqfxE" data-start="0"><button type="button" class="yt-play" aria-label="Guarda il video: Dal gatto di Schrödinger ai computer QUANTISTICI"><img loading="lazy" src="https://i.ytimg.com/vi/A9izmvFqfxE/mqdefault.jpg" alt=""><span class="yt-icon" aria-hidden="true"></span></button></figure>
+<div><strong>Dal gatto di Schrödinger ai computer QUANTISTICI</strong><p class="vmeta">Barbascura eXtra · 24 min · IT</p><p>Ripassa in italiano la sovrapposizione prima di confrontare i due circuiti.</p><p class="vmeta"><a href="https://www.youtube.com/watch?v=A9izmvFqfxE">apri su YouTube</a></p></div></li></ul></section>
+<section class="study sources" id="fonti"><h2>Fonti</h2><ol><li>Canvas · Lecture Materials · Week 12 — Big Data &amp; AI in Business, corso 1256. I due PDF sono presentati insieme come Lesson 12.</li><li>Canvas 138036 · Federated Learning — 22 pagine. Motivazione, FedAvg e partizioni alle pp. 3–8. Distribuzioni, comunicazione e protezioni alle pp. 9–14. Casi, proposte e discussione alle pp. 15–21.</li><li>Canvas 138037 · Quantum Computing — 24 pagine. Motivazioni, doppia fenditura e ricerca alle pp. 3–9. Ampiezze, stati e circuiti alle pp. 10–17. Algoritmi, hardware, errori, applicazioni e riferimenti alle pp. 18–23.</li><li>PRONOTE e annuncio Canvas del 1° dicembre 2026 — Fonti del calendario e dell’ultima giornata prevista. Non documentano il contenuto effettivo delle singole fasce.</li></ol><details class="box verifica"><summary>Note di verifica</summary><div class="prose"><p>Ricostruzione parziale dai materiali Week 12. Nessuna frase attribuita al docente, nessuna conferma di presenze o dimostrazioni svolte. I due PDF presentano rispettivamente uno sfondo senza testo leggibile a p. 11 e a p. 8. I casi reali sono riportati nei materiali indicati, senza verifica indipendente degli studi citati. Le simulazioni, gli esempi commerciali e i calcoli derivati hanno funzione didattica. Le stime sulle prestazioni dipendono dalle ipotesi dei modelli. I risultati industriali datati e gli obiettivi futuri riportati nei materiali non sono trattati come prestazioni attuali accertate.</p></div></details></section>
+<nav class="prevnext" aria-label="Altre lezioni"><a class="pn prev" href="/study-lab/big-data-ai/2026-12-10/"><span>Lezione precedente</span>10 dic · Quando contano i legami: prevedere con i grafi e far ragionare i dati con le ontologie</a></nav></main>
+<footer class="foot"><p>Appunti rielaborati da registrazioni e materiali di corso per uso personale di studio. Le slide originali dei docenti non sono pubblicate qui.</p></footer>
+<script src="/study-lab/assets/app.js?v=20261118-10" defer></script>
+<script src="/study-lab/assets/tutor.js?v=20261118-5" defer></script>
+</body></html>
